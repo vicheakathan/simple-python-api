@@ -1,0 +1,72 @@
+[
+    {
+        "product_id": "2a831652-872b-4820-ab4d-4538e790aa8d",
+        "name": "Laptop",
+        "price": 872.36,
+        "stock_quantity": 182,
+        "category": "Peripherals"
+    },
+    {
+        "product_id": "3380f8f9-b052-46e0-b9f6-d7e3774edaf0",
+        "name": "Wireless Mouse",
+        "price": 1188.79,
+        "stock_quantity": 33,
+        "category": "Electronics"
+    },
+    {
+        "product_id": "9be99d4b-0fe2-49cc-ab72-548dba116839",
+        "name": "Mechanical Keyboard",
+        "price": 771.18,
+        "stock_quantity": 97,
+        "category": "Office"
+    },
+    {
+        "product_id": "8ab2edb5-951c-48ce-ad73-14dd5868b9bb",
+        "name": "4K Monitor",
+        "price": 336.81,
+        "stock_quantity": 165,
+        "category": "Electronics"
+    },
+    {
+        "product_id": "33beda31-af41-434a-898b-49f8cafbc6a8",
+        "name": "Webcam",
+        "price": 399.92,
+        "stock_quantity": 81,
+        "category": "Office"
+    },
+    {
+        "product_id": "5c389ed1-573a-48e2-95c4-1772362ee342",
+        "name": "Gaming Headset",
+        "price": 283.72,
+        "stock_quantity": 143,
+        "category": "Furniture"
+    },
+    {
+        "product_id": "cf245ac4-3e14-41c5-8dc1-3398167a72c2",
+        "name": "USB-C Hub",
+        "price": 252.78,
+        "stock_quantity": 18,
+        "category": "Office"
+    },
+    {
+        "product_id": "ca15ade3-b4f0-46c6-a5a5-9c0799af6889",
+        "name": "External Hard Drive",
+        "price": 708.88,
+        "stock_quantity": 23,
+        "category": "Peripherals"
+    },
+    {
+        "product_id": "f7012064-b8ee-4fb7-b036-994006ea39cb",
+        "name": "Ergonomic Chair",
+        "price": 671.8,
+        "stock_quantity": 119,
+        "category": "Electronics"
+    },
+    {
+        "product_id": "050fb5e2-659a-4312-a941-297f8a0e3c90",
+        "name": "Desk Lamp",
+        "price": 990.37,
+        "stock_quantity": 121,
+        "category": "Electronics"
+    }
+]

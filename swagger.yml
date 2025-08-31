@@ -1,0 +1,585 @@
+swagger: "2.0"
+info:
+  title: Store Management API
+  description: A RESTful API for managing store data including sales, customers, and products.
+  version: "1.0.0"
+host: localhost:5000
+schemes:
+  - http
+basePath: /
+consumes:
+  - application/json
+produces:
+  - application/json
+
+# =======================
+# PATHS (API Endpoints)
+# =======================
+paths:
+  /api/customers:
+    get:
+      summary: Get All Customers
+      tags:
+        - Customers
+      responses:
+        200:
+          description: A list of customer records.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Customer'
+    post:
+      summary: Create a New Customer
+      tags:
+        - Customers
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/CustomerInput'
+      responses:
+        201:
+          description: Customer created successfully.
+          schema:
+            $ref: '#/definitions/Customer'
+  /api/customers/{customer_id}:
+    get:
+      summary: Get a Single Customer
+      tags:
+        - Customers
+      parameters:
+        - name: customer_id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single customer record.
+          schema:
+            $ref: '#/definitions/Customer'
+        404:
+          description: Customer not found.
+    put:
+      summary: Update a Customer
+      tags:
+        - Customers
+      parameters:
+        - name: customer_id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/CustomerInput'
+      responses:
+        200:
+          description: Customer updated.
+          schema:
+            $ref: '#/definitions/Customer'
+        404:
+          description: Customer not found.
+    delete:
+      summary: Delete a Customer
+      tags:
+        - Customers
+      parameters:
+        - name: customer_id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Customer deleted.
+
+  /api/products:
+    get:
+      summary: Get All Products
+      tags:
+        - Products
+      responses:
+        200:
+          description: A list of products.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Product'
+    post:
+      summary: Create a New Product
+      tags:
+        - Products
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/ProductInput'
+      responses:
+        201:
+          description: Product created.
+          schema:
+            $ref: '#/definitions/Product'
+  /api/products/{product_id}:
+    get:
+      summary: Get a Single Product
+      tags:
+        - Products
+      parameters:
+        - name: product_id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single product record.
+          schema:
+            $ref: '#/definitions/Product'
+        404:
+          description: Product not found.
+    put:
+      summary: Update a Product
+      tags:
+        - Products
+      parameters:
+        - name: product_id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/ProductInput'
+      responses:
+        200:
+          description: Product updated.
+          schema:
+            $ref: '#/definitions/Product'
+        404:
+          description: Product not found.
+    delete:
+      summary: Delete a Product
+      tags:
+        - Products
+      parameters:
+        - name: product_id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Product deleted.
+
+  /api/categories:
+    get:
+      summary: Get All Categories
+      tags:
+        - Categories
+      responses:
+        200:
+          description: A list of categories.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Category'
+    post:
+      summary: Create a New Category
+      tags:
+        - Categories
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/CategoryInput'
+      responses:
+        201:
+          description: Category created.
+          schema:
+            $ref: '#/definitions/Category'
+  /api/categories/{id}:
+    get:
+      summary: Get a Single Category
+      tags:
+        - Categories
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single category record.
+          schema:
+            $ref: '#/definitions/Category'
+        404:
+          description: Category not found.
+    put:
+      summary: Update a Category
+      tags:
+        - Categories
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/CategoryInput'
+      responses:
+        200:
+          description: Category updated.
+          schema:
+            $ref: '#/definitions/Category'
+        404:
+          description: Category not found.
+    delete:
+      summary: Delete a Category
+      tags:
+        - Categories
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Category deleted.
+
+  /api/sales:
+    get:
+      summary: Get All Sales
+      tags:
+        - Sales
+      responses:
+        200:
+          description: A list of sales records.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Sale'
+    post:
+      summary: Create a New Sale
+      tags:
+        - Sales
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/SaleInput'
+      responses:
+        201:
+          description: Sale created.
+          schema:
+            $ref: '#/definitions/Sale'
+  /api/sales/{id}:
+    get:
+      summary: Get a Single Sale
+      tags:
+        - Sales
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single sale record.
+          schema:
+            $ref: '#/definitions/Sale'
+        404:
+          description: Sale not found.
+    put:
+      summary: Update a Sale
+      tags:
+        - Sales
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/SaleInput'
+      responses:
+        200:
+          description: Sale updated.
+          schema:
+            $ref: '#/definitions/Sale'
+        404:
+          description: Sale not found.
+    delete:
+      summary: Delete a Sale
+      tags:
+        - Sales
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Sale deleted.
+
+  /api/items:
+    get:
+      summary: Get All Items
+      tags:
+        - Items
+      responses:
+        200:
+          description: A list of sale items.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Item'
+    post:
+      summary: Add a New Item
+      tags:
+        - Items
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/ItemInput'
+      responses:
+        201:
+          description: Item added.
+          schema:
+            $ref: '#/definitions/Item'
+  /api/items/{sale_item_id}:
+    get:
+      summary: Get a Single Item
+      tags:
+        - Items
+      parameters:
+        - name: sale_item_id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single item record.
+          schema:
+            $ref: '#/definitions/Item'
+        404:
+          description: Item not found.
+    put:
+      summary: Update an Item
+      tags:
+        - Items
+      parameters:
+        - name: sale_item_id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/ItemInput'
+      responses:
+        200:
+          description: Item updated.
+          schema:
+            $ref: '#/definitions/Item'
+        404:
+          description: Item not found.
+    delete:
+      summary: Delete an Item
+      tags:
+        - Items
+      parameters:
+        - name: sale_item_id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Item deleted.
+
+  /api/payments:
+    get:
+      summary: Get All Payments
+      tags:
+        - Payments
+      responses:
+        200:
+          description: A list of payment records.
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Payment'
+    post:
+      summary: Record a New Payment
+      tags:
+        - Payments
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/PaymentInput'
+      responses:
+        201:
+          description: Payment recorded.
+          schema:
+            $ref: '#/definitions/Payment'
+  /api/payments/{id}:
+    get:
+      summary: Get a Single Payment
+      tags:
+        - Payments
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        200:
+          description: A single payment record.
+          schema:
+            $ref: '#/definitions/Payment'
+        404:
+          description: Payment not found.
+    put:
+      summary: Update a Payment
+      tags:
+        - Payments
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/PaymentInput'
+      responses:
+        200:
+          description: Payment updated.
+          schema:
+            $ref: '#/definitions/Payment'
+        404:
+          description: Payment not found.
+    delete:
+      summary: Delete a Payment
+      tags:
+        - Payments
+      parameters:
+        - name: id
+          in: path
+          type: string
+          required: true
+      responses:
+        204:
+          description: Payment deleted.
+
+# =======================
+# DEFINITIONS (Models)
+# =======================
+definitions:
+  Customer:
+    type: object
+    properties:
+      customer_id:
+        type: string
+        readOnly: true
+      name:
+        type: string
+      email:
+        type: string
+      phone_number:
+        type: string
+      address:
+        type: string
+      city:
+        type: string
+      postal_code:
+        type: string
+
+  Product:
+    type: object
+    properties:
+      product_id:
+        type: string
+        readOnly: true
+      name:
+        type: string
+      price:
+        type: number
+      stock_quantity:
+        type: integer
+      category_id:
+        type: string
+
+  Category:
+    type: object
+    properties:
+      id:
+        type: string
+        readOnly: true
+      name:
+        type: string
+      sku:
+        type: string
+      slug:
+        type: string
+
+  Sale:
+    type: object
+    properties:
+      id:
+        type: string
+        readOnly: true
+      date:
+        type: string
+        format: date-time
+      item_name:
+        type: string
+      price:
+        type: number
+      quantity:
+        type: integer
+      customer_id:
+        type: string
+
+  Item:
+    type: object
+    properties:
+      sale_item_id:
+        type: string
+        readOnly: true
+      sale_id:
+        type: string
+      unit_price:
+        type: number
+      quantity:
+        type: integer
+      price:
+        type: number
+      product_id:
+        type: string
+
+  Payment:
+    type: object
+    properties:
+      id:
+        type: string
+        readOnly: true
+      sale_id:
+        type: string
+      payment_method:
+        type: string
+      amount:
+        type: number
+  

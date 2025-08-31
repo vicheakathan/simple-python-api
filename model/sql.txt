@@ -1,0 +1,45 @@
+CREATE TABLE IF NOT EXISTS Customer (
+    customer_id VARCHAR(36) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    phone_number VARCHAR(20),
+    address VARCHAR(255),
+    city VARCHAR(100),
+    postal_code VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS Product (
+    product_id VARCHAR(36) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    stock_quantity INT DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS Sale (
+    id VARCHAR(36) PRIMARY KEY,
+    date DATE,
+    item_name VARCHAR(255),
+    price DECIMAL(10, 2),
+    quantity INT,
+    customer_id VARCHAR(36),
+    FOREIGN KEY (customer_id) REFERENCES Customer(customer_id)
+);
+
+CREATE TABLE IF NOT EXISTS Items (
+    sale_item_id VARCHAR(36) PRIMARY KEY,
+    sale_id VARCHAR(36),
+    product_id VARCHAR(36),
+    unit_price DECIMAL(10, 2),
+    quantity INT,
+    FOREIGN KEY (sale_id) REFERENCES Sale(id),
+    FOREIGN KEY (product_id) REFERENCES Product(product_id)
+);
+
+CREATE TABLE IF NOT EXISTS Payment (
+    id VARCHAR(36) PRIMARY KEY,
+    sale_id VARCHAR(36),
+    payment_method VARCHAR(50),
+    amount DECIMAL(10, 2),
+    FOREIGN KEY (sale_id) REFERENCES Sale(id)
+);
+

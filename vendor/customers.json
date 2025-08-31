@@ -1,0 +1,56 @@
+[
+    {
+        "customer_id": "16d7ba94-5d37-4c49-aec2-aac22a68f031",
+        "name": "Bob Jones",
+        "email": "bob_jones1@example.com",
+        "phone_number": "555-982-4999"
+    },
+    {
+        "customer_id": "cb827d41-b4da-4e60-b315-1dd29a4d77b2",
+        "name": "Fiona Miller",
+        "email": "fiona_miller2@example.com",
+        "phone_number": "555-590-3983"
+    },
+    {
+        "customer_id": "7d4fc192-5692-41a4-a2be-b027d54d1cee",
+        "name": "George Smith",
+        "email": "george_smith3@example.com",
+        "phone_number": "555-922-9872"
+    },
+    {
+        "customer_id": "7a8825ea-1f08-44d0-9e94-b36bf65e8bbb",
+        "name": "Jane Taylor",
+        "email": "jane_taylor4@example.com",
+        "phone_number": "555-323-4992"
+    },
+    {
+        "customer_id": "5072481c-105e-4fb4-82c6-73bcada7486e",
+        "name": "George Jones",
+        "email": "george_jones5@example.com",
+        "phone_number": "555-551-8849"
+    },
+    {
+        "customer_id": "93819e2c-7aef-409b-815b-15428ce047cb",
+        "name": "Isaac Williams",
+        "email": "isaac_williams6@example.com",
+        "phone_number": "555-641-6147"
+    },
+    {
+        "customer_id": "5c0a8c35-6473-4d05-9472-7316405d656f",
+        "name": "Edward Miller",
+        "email": "edward_miller7@example.com",
+        "phone_number": "555-634-8537"
+    },
+    {
+        "customer_id": "3065888b-a8b3-4486-80f4-8bebed4d357b",
+        "name": "Fiona Taylor",
+        "email": "fiona_taylor8@example.com",
+        "phone_number": "555-991-4205"
+    },
+    {
+        "customer_id": "7f03aee3-a858-4c79-8c29-68f5628b7874",
+        "name": "Edward Moore",
+        "email": "edward_moore9@example.com",
+        "phone_number": "555-218-3800"
+    }
+]
